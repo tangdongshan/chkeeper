@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  chkeeper:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: chkeeper
+    ports:
+      - "8080:8080"
+    environment:
+      - CHK_DB_PATH=/data/chkeeper.db
+      - CHK_PORT=8080
+    volumes:
+      - chkeeper_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  chkeeper_data:
